@@ -9,7 +9,14 @@ $_SESSION['logeado'] = false;
  session_id();
  * 
 */
-setcookie("","",0,'','',false,true)
+if (isset(session_name()) && (session_name() || session_id()) !== null) {
+    setcookie(session_name(),session_id(),0,'','',false,true);
+}
+
+
+
+
+
 //AL principio de todo comproabr si me entra por post la cookie o por get 
 //Con esto compruebo si está logeado ya, y si esta cambio la variable de session a true
 $nic = $_COOKIE['remember_nic']??'';
@@ -19,7 +26,7 @@ if (isset($_POST['nic']) && isset($_POST['pass'])  ) {
     if(comprobar_usuario($nic,$_POST['pass'])){
         $_SESSION['logeado'] = true;
         $_SESSION['nic'] = $nic;
-
+        $_SESSION['t_ini'] = time();
         if ($_POST['recuerdame']) {
             setcookie("remember_nic",$nic, time()+2592000);
         }   
@@ -50,7 +57,7 @@ if ($_SESSION['logeado'] == true) {
             <label for="pass">Contraseña</label><br>
             <input type="password" name="pass"><br>
             <label for="recuerdame">Recuerdame</label>
-            <input type="checkbox" name="recuerdame" <?=  isset($_COOKIE['remember_nic'])?'checked':''?>>><br>
+            <input type="checkbox" name="recuerdame" <?=  isset($_COOKIE['remember_nic'])?'checked':''?>><br>
             <button type="submit">Acceder</button>
         </form>
     </fieldset>
