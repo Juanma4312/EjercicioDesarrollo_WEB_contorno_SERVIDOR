@@ -26,7 +26,9 @@ if (isset($_POST['nic']) && isset($_POST['pass'])  ) {
     if(comprobar_usuario($nic,$_POST['pass'])){
         $_SESSION['logeado'] = true;
         $_SESSION['nic'] = $nic;
+        //me guardo el timepo en una variable de session cuando se loguea
         $_SESSION['t_ini'] = time();
+
         if ($_POST['recuerdame']) {
             setcookie("remember_nic",$nic, time()+2592000);
         }   
