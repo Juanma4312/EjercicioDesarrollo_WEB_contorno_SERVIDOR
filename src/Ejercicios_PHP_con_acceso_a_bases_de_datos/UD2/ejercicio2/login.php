@@ -1,20 +1,7 @@
 <?php
 require_once("funciones.php");
 session_start();
-$_SESSION['logeado'] = false;
-
-
-/**Chuleta 
- session_name()
- session_id();
- * 
-*/
-if (isset(session_name()) && (session_name() || session_id()) !== null) {
-    setcookie(session_name(),session_id(),0,'','',false,true);
-}
-
-
-
+$_SESSION['logueado'] = false;
 
 
 //AL principio de todo comproabr si me entra por post la cookie o por get 
@@ -24,7 +11,7 @@ $nic = $_COOKIE['remember_nic']??'';
 if (isset($_POST['nic']) && isset($_POST['pass'])  ) {
     $nic = $_POST['nic'];
     if(comprobar_usuario($nic,$_POST['pass'])){
-        $_SESSION['logeado'] = true;
+        $_SESSION['logueado'] = true;
         $_SESSION['nic'] = $nic;
         //me guardo el timepo en una variable de session cuando se loguea
         $_SESSION['t_ini'] = time();
@@ -34,6 +21,35 @@ if (isset($_POST['nic']) && isset($_POST['pass'])  ) {
         }   
     }
 }
+
+/**Chuleta 
+ session_name()
+ session_id();
+ * 
+*/
+//No puedo utilizar esto isset(session_name()) ?? tonces como saco el nombre para saber si existe
+if (isset($_COOKIE[session_name()])) {
+    setcookie(session_name(),session_id(),0,'','',false,true);
+}
+
+$_SESSION['t_ini2'] = time() + 5;
+
+if ($_SESSION['logueado'] == true){
+    $_SESSION['tiempoFin'] = $_SESSION['t_ini2'] - $_SESSION['t_ini'];
+    if ($_SESSION['tiempoFin'] == 0) {
+
+        //Antes de destruir la sesion tengo que guardar los datos para que cuando se renueve mater el resto
+       $datosGuardados = $_SESSION['nic']; 
+
+        session_destroy();
+
+        session_start();
+    
+        //Me falta hacer algo
+
+    }
+}
+
 //Si es logead lo mando a restringido
 if ($_SESSION['logeado'] == true) {
     header("Location: restringido.php");
