@@ -1,0 +1,24 @@
+<?php
+//Establecemos la conexion con la base de datos
+define('DB_DSN','mysql:host=db;dbname=e_332');
+define('DB_USER','root');
+define('DB_PASS','root');
+
+function conexion_bd() {
+    try {
+        $db = new PDO(DB_DSN, DB_USER, DB_PASS);
+    } catch (PDOException $e) {
+        die('Fallo en la conexion de la base de datos.' .$e->getMessage());
+    }
+
+    return $db;
+}
+
+//Listamos el carrito que ya tenemos
+function mostrarCarrito()  {
+    
+}
+
+
+
+?>

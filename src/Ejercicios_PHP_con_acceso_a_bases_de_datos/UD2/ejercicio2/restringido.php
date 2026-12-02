@@ -2,11 +2,29 @@
 require_once("funciones.php");
 
 session_start();
-//Esta logueado???
-if(!$_SESSION['logeado'] == true){
+
+if (isset($_COOKIE[session_name()])) {
+    // El último parámetro (true) es el HttpOnly
+    setcookie(session_name(), session_id(), 0, '/', '', false, true);
+}
+
+
+// 2. Comprobar que está logueado; si no, echarlo al login
+if (!isset($_SESSION['logueado']) || $_SESSION['logueado'] !== true) {
     header("Location: login.php");
     exit;
 }
+
+// 3. Renovar la cookie de sesión cada 10 minutos (600 segundos)
+$tiempoLimite = 600; 
+
+if (!isset($_SESSION['ultima_renovacion'])) {
+    $_SESSION['ultima_renovacion'] = time();
+} elseif (time() - $_SESSION['ultima_renovacion'] >= $tiempoLimite) {
+    session_regenerate_id(true);
+    $_SESSION['ultima_renovacion'] = time();
+}
+
 //No te redirijo a login
 
 ?>
