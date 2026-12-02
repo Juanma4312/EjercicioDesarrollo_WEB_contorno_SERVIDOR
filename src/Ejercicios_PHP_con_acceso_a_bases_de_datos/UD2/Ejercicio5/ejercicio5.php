@@ -28,7 +28,7 @@
                 <th>Precio</th>
                 <th>Acción</th>
             </tr>
-        </thead>
+        </thead>    
         <tbody>
             <!-- Aquí irá tu bucle PHP (foreach / while) recorriendo los productos de la BD -->
             <tr>

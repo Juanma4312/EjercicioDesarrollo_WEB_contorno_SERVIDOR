@@ -15,8 +15,10 @@ function conexion_bd() {
 }
 
 //Listamos el carrito que ya tenemos
-function mostrarCarrito()  {
-    
+function obtener_productos() {
+    $db = conexion_bd();
+    $stmt = $db->query("SELECT * FROM PRODUCTO"); 
+    return $stmt->fetchAll(PDO::FETCH_ASSOC); 
 }
 
 
