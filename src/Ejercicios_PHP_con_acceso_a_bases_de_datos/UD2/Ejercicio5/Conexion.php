@@ -1,6 +1,6 @@
 <?php
 //Establecemos la conexion con la base de datos
-define('DB_DSN','mysql:host=db;dbname=e_332');
+define('DB_DSN','mysql:host=db;dbname=e_335');
 define('DB_USER','root');
 define('DB_PASS','root');
 
@@ -21,6 +21,16 @@ function obtener_productos() {
     return $stmt->fetchAll(PDO::FETCH_ASSOC); 
 }
 
+function obetener_productoID($id_producto){
+    $db = conexion_bd();
+    $sql = "select * from producto where id_producto = ?";
+
+    $query = $db->prepare($sql);
+    $query-> bindParam(1, $id_producto);
+    $query-> execute();
+
+    return $query->fetch(PDO::FETCH_ASSOC);
+}
 
 
 ?>
