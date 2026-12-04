@@ -9,6 +9,23 @@
         Si el usuario vuelve a la página antes de que la cookie expire, la sesión debe restablecerse con los productos previamente agregados.
     Asegúrate de que el carrito se reinicie correctamente si la cookie o la sesión expiran. 
 -->
+
+<?php 
+session_start();
+
+require_once('Conexion.php');
+
+//Inicializamos el carrito vacío si es la primera vez que entra
+if (isset($_SESSION['carrito'])){
+    $_SESSION['carrito'] = [];
+}
+
+
+$productos = obtener_productos();
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -30,12 +47,12 @@
             </tr>
         </thead>    
         <tbody>
-            <!-- Aquí irá tu bucle PHP (foreach / while) recorriendo los productos de la BD -->
+             <?php foreach ($productos as $p):?>
             <tr>
-                <!-- voy a hacer la conexion primero falta hacer forech para lista toda la tabla -->
-                <td>Laptop</td>
-                <td>Portátil con 16GB RAM y 512GB SSD</td>
-                <td>899.99 €</td>
+                
+                <td><?= $p['nombre'] ?></td>
+                <td><?= $p['descripcion'] ?></td>
+                <td><?= $p['precio'] ?></td>
                 <td>
                     <form action="" method="post">
                         <!-- Cambia el value por el id_producto de la BD -->
@@ -44,7 +61,7 @@
                     </form>
                 </td>
             </tr>
-            <!-- Fin del bucle -->
+            <?php endforeach; ?>
         </tbody>
     </table>
 
